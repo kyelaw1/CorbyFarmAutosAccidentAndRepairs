@@ -115,19 +115,30 @@ a {
 
 .hero {
   position: relative;
-  min-height: 780px;
+  min-height: 820px;
   padding-top: 78px;
   display: flex;
   align-items: center;
-  background:
-    linear-gradient(90deg, rgba(0,0,0,.96) 0%, rgba(0,0,0,.82) 43%, rgba(0,0,0,.35) 72%, rgba(0,0,0,.18) 100%),
-    url("corby-farm-autos-poster.png") center/cover no-repeat;
+  overflow: hidden;
+  background: #050505;
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 78px 0 0;
+  background: url("corby-farm-autos-poster.png") center center / contain no-repeat;
+  opacity: .88;
+  z-index: 0;
 }
 
 .hero-overlay {
   position: absolute;
-  inset: 0;
-  background: linear-gradient(to top, #090909 0%, transparent 24%);
+  inset: 78px 0 0;
+  z-index: 1;
+  background:
+    linear-gradient(90deg, rgba(0,0,0,.94) 0%, rgba(0,0,0,.78) 35%, rgba(0,0,0,.18) 65%, rgba(0,0,0,.08) 100%),
+    linear-gradient(to top, #090909 0%, transparent 22%);
   pointer-events: none;
 }
 
@@ -157,7 +168,7 @@ a {
 
 .hero h1 {
   font-size: clamp(58px, 7vw, 98px);
-  max-width: 760px;
+  max-width: 700px;
   margin: 14px 0 22px;
 }
 
@@ -166,7 +177,7 @@ a {
 }
 
 .hero-copy {
-  max-width: 620px;
+  max-width: 570px;
   color: #d2d2d2;
   font-size: 18px;
 }
@@ -495,15 +506,21 @@ footer {
   }
 
   .hero {
-    min-height: 730px;
-    background-position: 63% center;
+    min-height: 760px;
   }
 
-  .hero::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: rgba(0,0,0,.28);
+  .hero::after {
+    inset: 70px 0 0;
+    background-size: cover;
+    background-position: 62% center;
+    opacity: .68;
+  }
+
+  .hero-overlay {
+    inset: 70px 0 0;
+    background:
+      linear-gradient(90deg, rgba(0,0,0,.92), rgba(0,0,0,.56)),
+      linear-gradient(to top, #090909 0%, transparent 30%);
   }
 
   .hero-content {
